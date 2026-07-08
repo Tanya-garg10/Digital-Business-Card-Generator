@@ -1,0 +1,224 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Digital Business Card Generator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="logo">
+        <i class="fa-solid fa-id-card"></i>
+        <span>CardForge</span>
+      </div>
+      <p class="tagline">Design. Preview. Download.</p>
+    </div>
+  </header>
+
+  <main class="app-layout">
+
+    <!-- LEFT: Form Panel -->
+    <aside class="form-panel">
+      <div class="panel-header">
+        <i class="fa-solid fa-sliders"></i> Customize Your Card
+      </div>
+
+      <!-- Template Selector -->
+      <section class="form-section">
+        <h3 class="section-title">Choose Template</h3>
+        <div class="template-grid">
+          <div class="tpl-thumb active" data-tpl="modern" title="Modern">
+            <div class="tpl-preview modern-prev"></div>
+            <span>Modern</span>
+          </div>
+          <div class="tpl-thumb" data-tpl="classic" title="Classic">
+            <div class="tpl-preview classic-prev"></div>
+            <span>Classic</span>
+          </div>
+          <div class="tpl-thumb" data-tpl="minimal" title="Minimal">
+            <div class="tpl-preview minimal-prev"></div>
+            <span>Minimal</span>
+          </div>
+          <div class="tpl-thumb" data-tpl="dark" title="Dark">
+            <div class="tpl-preview dark-prev"></div>
+            <span>Dark</span>
+          </div>
+          <div class="tpl-thumb" data-tpl="creative" title="Creative">
+            <div class="tpl-preview creative-prev"></div>
+            <span>Creative</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Accent Color -->
+      <section class="form-section">
+        <h3 class="section-title">Accent Color</h3>
+        <div class="color-swatches">
+          <button class="swatch active" data-color="#6C63FF" style="background:#6C63FF"></button>
+          <button class="swatch" data-color="#0EA5E9" style="background:#0EA5E9"></button>
+          <button class="swatch" data-color="#10B981" style="background:#10B981"></button>
+          <button class="swatch" data-color="#F59E0B" style="background:#F59E0B"></button>
+          <button class="swatch" data-color="#EF4444" style="background:#EF4444"></button>
+          <button class="swatch" data-color="#EC4899" style="background:#EC4899"></button>
+          <button class="swatch" data-color="#8B5CF6" style="background:#8B5CF6"></button>
+          <button class="swatch" data-color="#14B8A6" style="background:#14B8A6"></button>
+          <input type="color" id="customColor" class="custom-color-input" value="#6C63FF" title="Custom color"/>
+        </div>
+      </section>
+
+      <!-- Profile Photo -->
+      <section class="form-section">
+        <h3 class="section-title">Profile Photo</h3>
+        <div class="photo-upload-area" id="photoUploadArea">
+          <img id="photoPreviewThumb" src="" alt=""/>
+          <div class="photo-placeholder" id="photoPlaceholder">
+            <i class="fa-solid fa-camera"></i>
+            <span>Click to upload</span>
+          </div>
+          <input type="file" id="photoInput" accept="image/*" hidden/>
+        </div>
+        <button class="btn-remove-photo" id="removePhoto" style="display:none">
+          <i class="fa-solid fa-trash"></i> Remove Photo
+        </button>
+      </section>
+
+      <!-- Personal Info -->
+      <section class="form-section">
+        <h3 class="section-title">Personal Info</h3>
+        <div class="form-group">
+          <label for="inputName">Full Name *</label>
+          <input type="text" id="inputName" placeholder="e.g. Alexandra Morgan" maxlength="60"/>
+        </div>
+        <div class="form-group">
+          <label for="inputDesignation">Designation</label>
+          <input type="text" id="inputDesignation" placeholder="e.g. Senior Product Designer" maxlength="80"/>
+        </div>
+        <div class="form-group">
+          <label for="inputCompany">Company / Organization</label>
+          <input type="text" id="inputCompany" placeholder="e.g. Acme Corp" maxlength="60"/>
+        </div>
+        <div class="form-group">
+          <label for="inputTagline">Tagline / Motto</label>
+          <input type="text" id="inputTagline" placeholder="e.g. Crafting experiences, one pixel at a time" maxlength="100"/>
+        </div>
+      </section>
+
+      <!-- Contact Info -->
+      <section class="form-section">
+        <h3 class="section-title">Contact Info</h3>
+        <div class="form-group">
+          <label for="inputEmail"><i class="fa-solid fa-envelope"></i> Email</label>
+          <input type="email" id="inputEmail" placeholder="hello@example.com"/>
+        </div>
+        <div class="form-group">
+          <label for="inputPhone"><i class="fa-solid fa-phone"></i> Phone</label>
+          <input type="tel" id="inputPhone" placeholder="+1 (555) 000-0000"/>
+        </div>
+        <div class="form-group">
+          <label for="inputWebsite"><i class="fa-solid fa-globe"></i> Website</label>
+          <input type="url" id="inputWebsite" placeholder="https://yourwebsite.com"/>
+        </div>
+        <div class="form-group">
+          <label for="inputAddress"><i class="fa-solid fa-location-dot"></i> Location</label>
+          <input type="text" id="inputAddress" placeholder="New York, NY" maxlength="80"/>
+        </div>
+      </section>
+
+      <!-- Social Links -->
+      <section class="form-section">
+        <h3 class="section-title">Social Media</h3>
+        <div class="form-group">
+          <label for="inputLinkedin"><i class="fa-brands fa-linkedin"></i> LinkedIn</label>
+          <input type="text" id="inputLinkedin" placeholder="linkedin.com/in/username"/>
+        </div>
+        <div class="form-group">
+          <label for="inputTwitter"><i class="fa-brands fa-x-twitter"></i> Twitter / X</label>
+          <input type="text" id="inputTwitter" placeholder="@username"/>
+        </div>
+        <div class="form-group">
+          <label for="inputGithub"><i class="fa-brands fa-github"></i> GitHub</label>
+          <input type="text" id="inputGithub" placeholder="github.com/username"/>
+        </div>
+        <div class="form-group">
+          <label for="inputInstagram"><i class="fa-brands fa-instagram"></i> Instagram</label>
+          <input type="text" id="inputInstagram" placeholder="@username"/>
+        </div>
+      </section>
+
+      <!-- Reset -->
+      <section class="form-section">
+        <button class="btn-reset" id="btnReset">
+          <i class="fa-solid fa-rotate-left"></i> Reset All Fields
+        </button>
+      </section>
+    </aside>
+
+    <!-- RIGHT: Preview + Download Panel -->
+    <section class="preview-panel">
+      <div class="panel-header">
+        <i class="fa-solid fa-eye"></i> Live Preview
+      </div>
+
+      <!-- Card Preview Stage -->
+      <div class="card-stage">
+        <div class="card-wrapper" id="cardWrapper">
+          <!-- Dynamically rendered -->
+        </div>
+      </div>
+
+      <!-- Flip button -->
+      <div class="flip-controls">
+        <button class="btn-flip" id="btnFlip">
+          <i class="fa-solid fa-rotate"></i> Flip Card
+        </button>
+        <span class="flip-hint">Front / Back</span>
+      </div>
+
+      <!-- Download Controls -->
+      <div class="download-section">
+        <h3 class="section-title" style="margin-bottom:16px">Download Card</h3>
+        <div class="download-options">
+          <div class="download-card">
+            <i class="fa-solid fa-image"></i>
+            <h4>PNG Image</h4>
+            <p>High-resolution image, perfect for sharing</p>
+            <button class="btn-download" id="btnDownloadPng">
+              <i class="fa-solid fa-download"></i> Download PNG
+            </button>
+          </div>
+          <div class="download-card">
+            <i class="fa-solid fa-file-pdf"></i>
+            <h4>PDF Document</h4>
+            <p>Print-ready PDF at standard business card size</p>
+            <button class="btn-download btn-pdf" id="btnDownloadPdf">
+              <i class="fa-solid fa-download"></i> Download PDF
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tips -->
+      <div class="tips-box">
+        <i class="fa-solid fa-lightbulb"></i>
+        <p>Tip: Fill in your details on the left and watch the card update in real time. Flip to see the back design!</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>Built with <i class="fa-solid fa-heart" style="color:#EF4444"></i> using HTML, CSS &amp; JavaScript &mdash; No backend required.</p>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
