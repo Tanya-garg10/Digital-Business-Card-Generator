@@ -330,6 +330,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   async function downloadCard(format) {
+    console.log(`Starting download: ${format}`);
     const isFlipped = cardWrapper.classList.contains('flipped');
     // Ensure we capture the front side first if it's flipped
     if (isFlipped) cardWrapper.classList.remove('flipped');
@@ -337,31 +338,39 @@ document.addEventListener('DOMContentLoaded', () => {
     showToast(`Generating ${format.toUpperCase()}...`);
 
     try {
+      console.log('Capturing card with html2canvas...');
       const canvas = await html2canvas(cardWrapper, {
         scale: 3, // High quality
         useCORS: true,
-        backgroundColor: null
+        allowTaint: true,
+        backgroundColor: null,
+        logging: true // Enable logging for debugging
       });
+
+      console.log('Canvas generated successfully');
 
       if (format === 'png') {
         const link = document.createElement('a');
         link.download = `business-card-${state.name.replace(/\s+/g, '-').toLowerCase()}.png`;
         link.href = canvas.toDataURL('image/png');
         link.click();
+        console.log('PNG download triggered');
       } else if (format === 'pdf') {
         const { jsPDF } = window.jspdf;
+        console.log('Initializing jsPDF...');
         // Business card size: 3.5 x 2 inches
         // 1 inch = 72 points
         const pdf = new jsPDF('l', 'pt', [252, 144]);
         const imgData = canvas.toDataURL('image/png');
         pdf.addImage(imgData, 'PNG', 0, 0, 252, 144);
         pdf.save(`business-card-${state.name.replace(/\s+/g, '-').toLowerCase()}.pdf`);
+        console.log('PDF download triggered');
       }
       
       showToast('Download started!');
     } catch (error) {
       console.error('Export failed:', error);
-      showToast('Export failed. Please try again.');
+      showToast('Export failed. Please check console for details.');
     } finally {
       if (isFlipped) cardWrapper.classList.add('flipped');
     }
