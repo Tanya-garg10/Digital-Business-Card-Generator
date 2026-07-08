@@ -22,5 +22,4 @@ CardForge is a modern, client-side web application that allows users to design, 
 2. Open `index.html` in your browser.
 3. Fill in your details and download!
 
----
 Built by [Tanya Garg](https://github.com/Tanya-garg10)
