@@ -197,7 +197,9 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderCard() {
     const { template, photo, name, designation, company, tagline, email, phone, website, address, linkedin, twitter, github, instagram } = state;
     
-    cardWrapper.className = `card-wrapper card-${template}`;
+    // Maintain flipped state if it exists
+    const isFlipped = cardWrapper.classList.contains('flipped');
+    cardWrapper.className = `card-wrapper card-${template}${isFlipped ? ' flipped' : ''}`;
     
     const photoHtml = photo ? `<img src="${photo}" class="card-photo" alt="Profile">` : '';
     
